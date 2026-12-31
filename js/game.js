@@ -34,7 +34,7 @@ const control=(action,k,label,disabled=false)=>`<button class="tool" data-act="$
 const bubbles=Array.from({length:26},(_,i)=>`<i style="left:${(i*47)%98}%;top:${(i*71)%100}%;width:${8+(i*31)%46}px"></i>`).join('');
 let guidePiece=null,pilePage=0,free=false,report=null,cycle=null;
 const chapters=LEVELS.filter((_,i)=>!(i%30)).map(l=>l.model);
-const statsKey=()=>key+(owner?'.owner':free?'.free':'.campaign')+'.stats';
+const statsKey=()=>Club.statsKey();
 function stats(){try{return JSON.parse(localStorage.getItem(statsKey()))||{}}catch{return {}}}
 function choose(){
  popup('<h2>Les 10 chapitres</h2><div class="chapters">'+chapters.map((name,j)=>`<button data-act="jump" data-page="${j}" class="${j===page?'here':''}">${name}<small>${j*30+1} – ${j*30+30}</small></button>`).join('')+'</div>'+btn('close','Fermer'))
@@ -47,6 +47,7 @@ function map(p=owner||free?page:Math.floor(unlocked()/30)){
  <header><button class="badge" data-act="stats">${icon('star')}${list.reduce((s,n)=>s+(n||0),0)} / 900</button>
  ${owner?btn('access','Personnel'):btn('mode',free?'Mode libre ▾':'Campagne ▾')}${control('help','help','Aide')}</header>
  <div class="brand"><h1>Plouf<span>!</span></h1><div>${duck}</div></div>
+ <div class="social">${Club.links()}</div>
  <footer>${control('prev','back','Avant',!p)}<button data-act="choose" class="choose"><small>CHAPITRE ${p+1} / 10</small><strong>${chapters[p]} ▾</strong></button>${control('next','next','Après',p===9)}</footer>
  <div class="ocean"><svg class="trail" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${path}" fill="none" stroke="#068fb4" stroke-width="4" stroke-linejoin="round"/><polyline points="${path}" fill="none" stroke="#fff" stroke-dasharray="1 2"/></svg>
  ${pts.map(([x,y],j)=>{
@@ -118,7 +119,7 @@ function render(){
  (r===1&&level.chapter===5?btn('shelf',settings.shelf?'Replier':'Tablettes'):'')+
  (level.racks.length===3&&r!==2?btn('high',settings.high?'Baisser':'Monter'):'')+btn('undo','Annuler',!historyStack.length);
  app.innerHTML=`<section class="play">
- <header>${keyBtn('map','map','Carte')}<strong>Niv. ${index+1}</strong><div class="tabs">${tabs}</div></header>
+ <header>${keyBtn('map','map','Carte')}<strong>Niv. ${index+1}</strong>${Club.trophy()}<div class="tabs">${tabs}</div></header>
  <div id="stage" class="view"><div class="float">${keyBtn('angle','camera','Changer de vue')}${keyBtn('guide','hint','Aide et indice')}</div>
  ${teach?`<div id="learn">${['drag','rotate','rack'].map((k,j)=>'<span>'+icon(k)+['Glisser','Pivoter','Changer de tiroir'][j]+'</span>').join('')}</div>`:''}</div>
  <div class="dock"><div class="status">${keyBtn('options','levels','Réglages du panier')}<span id="info" role="status" class="${error||danger?'warn':''}">${message}</span>
@@ -239,7 +240,8 @@ function finish(){
  const {score,award}=report,st=stats();
  st.cycles=(st.cycles||0)+1;st.best??={};st.best[index]=Math.max(st.best[index]||0,score);
  if(award)records()[index]=Math.max(records()[index]||0,award);
- try{localStorage.setItem(statsKey(),JSON.stringify(st));localStorage.setItem(owner?accessKey+'.ultimate':free?key+'.free':key,JSON.stringify(records()))}catch{persistent=false}
+ try{localStorage.setItem(statsKey(),JSON.stringify(st));localStorage.setItem(Club.recordKey(),JSON.stringify(records()))}catch{persistent=false}
+ Club.sync();
  selected=items.find(a=>a.dirty)||null;openRack(selected?.r??r);render();bilan()
 }
 function reportText(row){
@@ -490,4 +492,4 @@ document.addEventListener('click',e=>{
 
 if(!document.createElement('canvas').getContext('webgl2')){
  app.innerHTML='<section><h2>WebGL 2 requis</h2><p>Active l’accélération graphique ou ouvre ce jeu dans un navigateur récent compatible WebGL 2.</p></section>';
-}else map();
+}else {Club.boot();map()}

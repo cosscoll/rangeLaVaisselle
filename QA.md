@@ -1,4 +1,12 @@
-# Contrôle de livraison • Plouf V6
+# Contrôle de livraison • Plouf V7
+
+- Aperçu autonome dans Chromium tactile, en mode démo. Lavage invité à 10/10, transfert de trois étoiles à l’inscription, refus d’un pseudo identique avec une casse différente, déconnexion puis récupération des trois étoiles. Test du classement depuis la carte et depuis le jeu, y compris à 320 × 568.
+- SDK Supabase JS 2.121.0 dans Chromium avec réponses réseau simulées. Inscription directe et avec confirmation différée, fusion des meilleurs résultats, rang personnel 98 hors Top 50, passage en démo hors ligne, reprise automatique des écritures au retour du réseau et déconnexion.
+- SQL exécuté deux fois sur PostgreSQL local PGlite avec rôles anon et authenticated, contrats auth.users et auth.uid simulés et 63 utilisateurs de test. Vérification du refus de lecture anonyme directe, de la lecture limitée à son profil, du refus de modifier les agrégats, de la protection du profil tiers et des contrôles de score. Meilleur résultat préservé lors d’une écriture plus faible. Rang 63 renvoyé en complément des 50 premiers, puis passage au rang 1 après mise à jour.
+- Contrôles de régression du moteur et des indices sur 300 niveaux.
+- Aucun projet Supabase réel lié aux fichiers. Les e-mails, la configuration Auth et les autorisations du projet hébergé restent à vérifier une fois activés.
+
+## Contrôles antérieurs du moteur V6
 
 ## Résultats
 

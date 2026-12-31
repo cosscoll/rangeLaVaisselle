@@ -296,3 +296,46 @@ dialog button:not(.primary){margin:6px 3px;padding:8px 11px}
 .dishCard span{font-size:clamp(9px,2.4vw,11px);line-height:1.05;white-space:normal;overflow-wrap:anywhere;align-self:center}
 .dishCard{grid-template-rows:minmax(0,1fr) 21px}
 @media(max-height:610px){.dishCard{grid-template-rows:minmax(0,1fr) 19px}.play #info{font-size:10px}}
+.social{display:flex;justify-content:center;gap:8px;align-items:center}
+.world .social button{background:#163e55;color:white;border-radius:20px;min-height:39px;font-size:14px;padding:0 15px;max-width:48%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.world .social .boardBtn{background:#fff;font-weight:800;color:#143548}
+.world .brand h1{font-size:clamp(34px,6.6vh,66px)}
+.world .brand div{width:clamp(38px,7vh,65px)}
+.world .node{width:min(13vw,6.9dvh,60px)}
+.world{gap:clamp(5px,1.05vh,10px)}
+.play header .trophyBtn{width:36px;font-size:19px}
+dialog:has(.club){padding:0;width:min(94vw,420px);border-radius:24px;max-height:92dvh;background:#f8fbfc}
+.club{padding:18px 17px 14px;text-align:left;color:#163f53;font:600 14px/1.35 system-ui}
+.clubHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.club h2{font-size:22px;letter-spacing:-.6px;max-width:83%;overflow-wrap:anywhere}
+dialog .club .clubClose{font-size:23px;background:#dfecef;line-height:1;width:38px;min-height:38px;border-radius:50%;padding:0;margin:0}
+.club .chip{display:inline-block;background:#cbf5eb;color:#086650;border-radius:12px;padding:5px 10px;font-size:12px;align-self:flex-start}
+.club .numbers{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 12px;border-radius:16px;background:#e3eff4;padding:12px 0;text-align:center;font-size:11px}
+.numbers b{display:block;font-size:18px}
+.club label{display:block;margin:10px 0 6px}
+.club input{width:100%;margin:5px 0 0;padding:13px;border:1px solid #b5cfd7;border-radius:12px;font-size:16px;color:#143d52;background:white;user-select:text;display:block}
+.club input:focus{outline:2px solid #00ad90}
+.club p{font-size:13px;margin:9px 0}
+dialog .club button.wide,dialog .club button.link,dialog .club button.primary{width:100%;margin:8px 0 0;font-size:15px;min-height:44px}
+dialog .club button.primary{background:#39dfb3;color:#0a403b;border-radius:14px;box-shadow:none}
+dialog .club button.link{background:transparent;color:#15637e}
+#clubError{color:#ae3a24;font-size:13px}
+.board{display:flex;flex-direction:column;max-height:88dvh}
+.boardList{min-height:0;overflow:auto;overscroll-behavior:contain;border-radius:14px;border:1px solid #d6e4e9}
+.board table{border-spacing:0;border-collapse:separate;width:100%;font-size:13px;font-variant-numeric:tabular-nums;background:white;text-align:right}
+.board th{position:sticky;top:0;background:#e4eff4;font-size:12px}
+.board th,.board td{padding:10px 5px}
+.board :is(th,td):first-child{text-align:center}
+.board :is(th,td):nth-child(2){text-align:left;overflow-wrap:anywhere;max-width:115px}
+.board :is(th,td):last-child{padding-right:10px}
+.board tr:nth-child(even){background:#f4f9fa}
+.board tbody tr.mine{background:#bcf5de;color:#085841;font-weight:900}
+.mineBar{background:#163e55;color:white;border-radius:12px;margin-top:12px;padding:12px 3px;text-align:center;font-size:13px}
+@media(max-width:370px){.play header{padding:0 3px 0 0;gap:1px}.play header>button,.play header .trophyBtn{width:31px}.play header strong{font-size:11px}.tabs button{padding:0 5px;font-size:11px}.world .social button{padding:0 10px;font-size:13px}.club{padding:14px 10px}.board table{font-size:12px}.board th,.board td{padding:9px 4px}}
+@media(max-height:650px){.world{gap:5px}.world .node{width:6.25dvh;font-size:14px}.world .brand{display:none}.world .social button{min-height:35px}}
+.cup,.play button .cup{display:inline-block;vertical-align:middle;width:21px;height:21px;margin-right:5px}
+.play button .cup{margin:0}
+.club h2 .cup{width:26px;height:26px;vertical-align:-4px}
+.medal{display:inline-grid;width:24px;height:24px;place-items:center;border-radius:50%;font-weight:900;color:#754411;background:#ffdb62;box-shadow:inset 0 0 0 2px #f4b52a,0 2px #ad651d}
+.m2{color:#425569;background:#e1eaf2;box-shadow:inset 0 0 0 2px #aabecb,0 2px #698397}
+.m3{color:#703611;background:#ffc496;box-shadow:inset 0 0 0 2px #e79150,0 2px #a75a34}
